@@ -1,0 +1,3 @@
+# Individualidade visual
+
+O gerador produz 288 texturas UV individuais derivadas das texturas existentes, 288 retratos SVG conceituais e um manifesto JSON com hashes únicos. A engine procura a textura pelo ID e usa a textura padrão quando ausente. Retratos são conceitos, não malhas 3D. Formato facial e barba ainda não são aplicados ao modelo 3D; cabelos e altura usam os recursos existentes. Não misturar o pacote com bancos ou saves antigos: IDs podem coincidir. Verificar licenças das texturas herdadas, memória gráfica e aparência em jogo. O pacote deve ser gerado novamente e a engine recompilada.

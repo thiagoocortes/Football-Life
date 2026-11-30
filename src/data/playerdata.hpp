@@ -41,7 +41,7 @@ public:
   float GetHeight() { return height; }
 
 protected:
-  int databaseID;
+  int databaseID = -1;
   std::string firstName;
   std::string lastName;
   std::vector<e_PlayerRole> roles;

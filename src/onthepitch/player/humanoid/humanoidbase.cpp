@@ -1,4 +1,5 @@
 #include <cmath>
+#include <filesystem>
 
 #include "../../../main.hpp"
 #include "../../AIsupport/AIfunctions.hpp"
@@ -110,12 +111,17 @@ HumanoidBase::HumanoidBase(PlayerBase* player, Match* match,
   humanoidNode = bla;
   humanoidNode->SetLocalMode(e_LocalMode_Absolute);
 
+  std::string skinPath = "media/objects/players/textures/skin0" +
+      int_to_str(player->GetPlayerData()->GetSkinColor()) + ".png";
+  const int visualID = player->GetPlayerData()->GetDatabaseID();
+  if (visualID > 0) {
+    const std::string customSkin = "databases/default/pelada_faces/" + int_to_str(visualID) + ".png";
+    if (std::filesystem::exists(customSkin)) skinPath = customSkin;
+  }
   boost::intrusive_ptr<Resource<Surface>> skin;
   skin = ResourceManagerPool::GetInstance()
              .GetManager<Surface>(e_ResourceType_Surface)
-             ->Fetch("media/objects/players/textures/skin0" +
-                         int_to_str(player->GetPlayerData()->GetSkinColor()) + ".png",
-                     true, true);
+             ->Fetch(skinPath, true, true);
 
   boost::intrusive_ptr<Node> bla2(
       new Node(*fullbodySourceNode.get(), int_to_str(player->GetID()), GetScene3D()));

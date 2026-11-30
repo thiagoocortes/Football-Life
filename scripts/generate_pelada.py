@@ -3,6 +3,7 @@ import argparse, json, sqlite3, shutil, random
 from pathlib import Path
 from PIL import Image, ImageOps, ImageDraw
 import cairosvg
+from pelada_identity import create_identity
 ROOT=Path(__file__).resolve().parents[1]
 SOURCE=ROOT/"data/databases/default"
 CAT=ROOT/"data/pelada"
@@ -29,6 +30,7 @@ def generate(out):
     logo=Image.new("RGBA",(256,256),"#193C32")
     d=ImageDraw.Draw(logo); d.ellipse((25,25,231,231),outline="#F2D275",width=12); d.text((110,120),"PEL",fill="white")
     logo.save(comp/"pelada.png")
+    identities=[]
     with sqlite3.connect(dbpath) as db:
         db.row_factory=sqlite3.Row
         sample=db.execute("SELECT * FROM teams ORDER BY id LIMIT 1").fetchone()
@@ -48,7 +50,7 @@ def generate(out):
                 kit=ImageOps.colorize(ImageOps.grayscale(template),black=rgb(a),white=rgb(b)).convert("RGBA")
                 kit.putalpha(template.getchannel("A")); kit.save(art/(slug+f"_kit_{j:02}.png"))
             db.execute("INSERT INTO teams(id,league_id,name,logo_url,kit_url,formation_xml,formation_factory_xml,tactics_xml,tactics_factory_xml,shortname,color1,color2) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)",(i,1,t["name"],prefix+"_logo.png",prefix,sample["formation_xml"],sample["formation_factory_xml"],sample["tactics_xml"],sample["tactics_factory_xml"],t["short"],", ".join(map(str,rgb(t["primary"]))),", ".join(map(str,rgb(t["secondary"])))))
-            rng=random.Random(2026)
+            rng=random.Random(2026+i)
             visual=visuals[slug]
             for j,role in enumerate(roles):
                 first=("Enzo" if slug=="enz" else "Agente" if slug=="aia" else FIRST[j%15])
@@ -58,6 +60,8 @@ def generate(out):
                 skin=1+rng.randrange(4)
                 hair=visual["hair"][j%len(visual["hair"])]
                 color=["black","brown","darkblonde","blonde","red"][j%5]
+                pid=(i-1)*18+j+1
+                identities.append(create_identity(out, ROOT/"data/media/objects/players/textures", pid, t, first+" "+last, skin, hair, color))
                 db.execute("INSERT INTO players(id,team_id,nationalteam_id,firstname,lastname,role,age,base_stat,profile_xml,skincolor,hairstyle,haircolor,height,weight,formationorder,nationalteamformationorder) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",((i-1)*18+j+1,i,0,first,last,role,age,0.60+(j%5)*0.015,profile,skin,hair,color,height,72+j%12,j,0))
         assert db.execute("SELECT count(*) FROM teams").fetchone()[0]==16
         assert db.execute("SELECT count(*) FROM players").fetchone()[0]==288
@@ -65,6 +69,9 @@ def generate(out):
         assert db.execute("PRAGMA integrity_check").fetchone()[0]=="ok"
     assert len(list(art.glob("*_logo.png")))==16
     assert len(list(art.glob("*_kit_*.png")))==32
+    assert len(identities)==288
+    assert len({x["textureSha256"] for x in identities})==288
+    (out/"player_identities.json").write_text(json.dumps(identities,ensure_ascii=False,indent=2),encoding="utf-8")
     shutil.copyfile(CAT/"teams.json",out/"teams.json")
     shutil.copyfile(CAT/"visual_profiles.json",out/"visual_profiles.json")
     print("Generated 16 teams, 288 players, 16 badges and 32 kits:",out)
