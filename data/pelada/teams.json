@@ -1,0 +1,130 @@
+[
+  {
+    "name": "Bolsonaristas",
+    "short": "BOL",
+    "primary": "#197A55",
+    "secondary": "#F3CE45",
+    "slogan": "A disputa continua em campo!",
+    "logo_concept": "debate"
+  },
+  {
+    "name": "Petistas",
+    "short": "PET",
+    "primary": "#B92338",
+    "secondary": "#F5E6D5",
+    "slogan": "A disputa continua em campo!",
+    "logo_concept": "debate"
+  },
+  {
+    "name": "Terraplanistas",
+    "short": "TER",
+    "primary": "#264B80",
+    "secondary": "#65D0CC",
+    "slogan": "Aqui ninguém faz curva.",
+    "logo_concept": "disco"
+  },
+  {
+    "name": "CLTistas",
+    "short": "CLT",
+    "primary": "#244D70",
+    "secondary": "#F4B942",
+    "slogan": "Gol fora do expediente é hora extra.",
+    "logo_concept": "relógio"
+  },
+  {
+    "name": "Faria Limers",
+    "short": "FLM",
+    "primary": "#163F35",
+    "secondary": "#D4B86B",
+    "slogan": "O passe precisa valorizar.",
+    "logo_concept": "gráfico"
+  },
+  {
+    "name": "Coaches",
+    "short": "COA",
+    "primary": "#623A8C",
+    "secondary": "#F5B34B",
+    "slogan": "Desbloqueie seu potencial campeão.",
+    "logo_concept": "microfone"
+  },
+  {
+    "name": "Marombeiros",
+    "short": "MAR",
+    "primary": "#34343C",
+    "secondary": "#E34D43",
+    "slogan": "Hoje é treino de perna.",
+    "logo_concept": "halter"
+  },
+  {
+    "name": "Cangaceiros",
+    "short": "CAN",
+    "primary": "#794525",
+    "secondary": "#E7B86C",
+    "slogan": "Futebol arretado!",
+    "logo_concept": "chapéu"
+  },
+  {
+    "name": "Cachaceiros",
+    "short": "CAC",
+    "primary": "#8B5529",
+    "secondary": "#F5D58A",
+    "slogan": "A bola é que está girando.",
+    "logo_concept": "copo"
+  },
+  {
+    "name": "Tiozões do Pavê",
+    "short": "PAV",
+    "primary": "#70462F",
+    "secondary": "#F4D8AA",
+    "slogan": "É pavê ou pra fazer gol?",
+    "logo_concept": "pavê"
+  },
+  {
+    "name": "Calvos",
+    "short": "CAL",
+    "primary": "#384B63",
+    "secondary": "#F0C69E",
+    "slogan": "Menos cabelo, mais aerodinâmica.",
+    "logo_concept": "cabeça"
+  },
+  {
+    "name": "Enzos",
+    "short": "ENZ",
+    "primary": "#6240A1",
+    "secondary": "#6EE5D5",
+    "slogan": "Minha mãe disse que eu sou craque.",
+    "logo_concept": "celular"
+  },
+  {
+    "name": "Agentes de IA",
+    "short": "AIA",
+    "primary": "#172D49",
+    "secondary": "#5DE3E0",
+    "slogan": "Erro 404: defesa não encontrada.",
+    "logo_concept": "robô"
+  },
+  {
+    "name": "Veganos",
+    "short": "VEG",
+    "primary": "#367445",
+    "secondary": "#D8E98B",
+    "slogan": "Aqui ninguém come frango.",
+    "logo_concept": "folha"
+  },
+  {
+    "name": "Influenciadores",
+    "short": "INF",
+    "primary": "#A52C71",
+    "secondary": "#F9C4E3",
+    "slogan": "O importante é engajar.",
+    "logo_concept": "câmera"
+  },
+  {
+    "name": "Concurseiros",
+    "short": "CON",
+    "primary": "#344F87",
+    "secondary": "#F2D275",
+    "slogan": "Classificados dentro das vagas.",
+    "logo_concept": "livro"
+  }
+]
