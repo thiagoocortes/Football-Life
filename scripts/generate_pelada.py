@@ -18,6 +18,8 @@ def generate(out):
     out.mkdir(parents=True,exist_ok=True)
     teams=json.loads((CAT/"teams.json").read_text(encoding="utf-8"))
     assert len(teams)==len({t["short"] for t in teams})==16
+    visuals=json.loads((CAT/"visual_profiles.json").read_text(encoding="utf-8"))
+    assert set(visuals)=={t["short"].lower() for t in teams}
     dbpath=out/"database.sqlite"
     shutil.copyfile(SOURCE/"database.sqlite",dbpath)
     art=out/"images_teams/pelada"; art.mkdir(parents=True,exist_ok=True)
@@ -47,10 +49,16 @@ def generate(out):
                 kit.putalpha(template.getchannel("A")); kit.save(art/(slug+f"_kit_{j:02}.png"))
             db.execute("INSERT INTO teams(id,league_id,name,logo_url,kit_url,formation_xml,formation_factory_xml,tactics_xml,tactics_factory_xml,shortname,color1,color2) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)",(i,1,t["name"],prefix+"_logo.png",prefix,sample["formation_xml"],sample["formation_factory_xml"],sample["tactics_xml"],sample["tactics_factory_xml"],t["short"],", ".join(map(str,rgb(t["primary"]))),", ".join(map(str,rgb(t["secondary"])))))
             rng=random.Random(2026)
+            visual=visuals[slug]
             for j,role in enumerate(roles):
                 first=("Enzo" if slug=="enz" else "Agente" if slug=="aia" else FIRST[j%15])
                 last=NICKS[i-1].split("|")[j] if j<3 else LAST[(j-3+i)%15]
-                db.execute("INSERT INTO players(id,team_id,nationalteam_id,firstname,lastname,role,age,base_stat,profile_xml,skincolor,hairstyle,haircolor,height,weight,formationorder,nationalteamformationorder) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",((i-1)*18+j+1,i,0,first,last,role,24+j%7,0.60+(j%5)*0.015,profile,1+rng.randrange(4),"short01","darkblonde",round(1.68+rng.random()*.22,2),72+j%12,j,0))
+                age=visual["ageMin"]+j%(visual["ageMax"]-visual["ageMin"]+1)
+                height=round(rng.uniform(visual["heightMin"],visual["heightMax"]),2)
+                skin=1+rng.randrange(4)
+                hair=visual["hair"][j%len(visual["hair"])]
+                color=["black","brown","darkblonde","blonde","red"][j%5]
+                db.execute("INSERT INTO players(id,team_id,nationalteam_id,firstname,lastname,role,age,base_stat,profile_xml,skincolor,hairstyle,haircolor,height,weight,formationorder,nationalteamformationorder) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",((i-1)*18+j+1,i,0,first,last,role,age,0.60+(j%5)*0.015,profile,skin,hair,color,height,72+j%12,j,0))
         assert db.execute("SELECT count(*) FROM teams").fetchone()[0]==16
         assert db.execute("SELECT count(*) FROM players").fetchone()[0]==288
         assert db.execute("SELECT count(*) FROM (SELECT team_id FROM players GROUP BY team_id HAVING count(*)=18)").fetchone()[0]==16
@@ -58,6 +66,7 @@ def generate(out):
     assert len(list(art.glob("*_logo.png")))==16
     assert len(list(art.glob("*_kit_*.png")))==32
     shutil.copyfile(CAT/"teams.json",out/"teams.json")
+    shutil.copyfile(CAT/"visual_profiles.json",out/"visual_profiles.json")
     print("Generated 16 teams, 288 players, 16 badges and 32 kits:",out)
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__); p.add_argument("--output",type=Path,default=ROOT/"dist/pelada/default"); generate(p.parse_args().output)

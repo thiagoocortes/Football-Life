@@ -1,0 +1,186 @@
+{
+  "bol": {
+    "ageMin": 30,
+    "ageMax": 48,
+    "heightMin": 1.72,
+    "heightMax": 1.86,
+    "hair": [
+      "short01",
+      "short02",
+      "medium01"
+    ],
+    "concept": "Camisa esportiva verde-amarela; acessórios de torcida genéricos"
+  },
+  "pet": {
+    "ageMin": 30,
+    "ageMax": 48,
+    "heightMin": 1.72,
+    "heightMax": 1.86,
+    "hair": [
+      "short01",
+      "short02",
+      "medium01"
+    ],
+    "concept": "Camisa esportiva vermelha; acessórios de torcida genéricos"
+  },
+  "ter": {
+    "ageMin": 25,
+    "ageMax": 48,
+    "heightMin": 1.68,
+    "heightMax": 1.86,
+    "hair": [
+      "medium01",
+      "long01",
+      "short02"
+    ],
+    "concept": "Boné com disco e régua"
+  },
+  "clt": {
+    "ageMin": 25,
+    "ageMax": 49,
+    "heightMin": 1.65,
+    "heightMax": 1.85,
+    "hair": [
+      "short01",
+      "short02",
+      "bald"
+    ],
+    "concept": "Crachá e marmita"
+  },
+  "flm": {
+    "ageMin": 24,
+    "ageMax": 39,
+    "heightMin": 1.72,
+    "heightMax": 1.88,
+    "hair": [
+      "short02",
+      "medium01"
+    ],
+    "concept": "Colete financeiro e sapatênis"
+  },
+  "coa": {
+    "ageMin": 30,
+    "ageMax": 48,
+    "heightMin": 1.72,
+    "heightMax": 1.88,
+    "hair": [
+      "short02",
+      "medium02"
+    ],
+    "concept": "Microfone e blazer esportivo"
+  },
+  "mar": {
+    "ageMin": 22,
+    "ageMax": 38,
+    "heightMin": 1.76,
+    "heightMax": 1.94,
+    "hair": [
+      "short01",
+      "bald"
+    ],
+    "concept": "Ombros largos e braços musculosos"
+  },
+  "can": {
+    "ageMin": 25,
+    "ageMax": 49,
+    "heightMin": 1.66,
+    "heightMax": 1.85,
+    "hair": [
+      "short01",
+      "medium01",
+      "long01"
+    ],
+    "concept": "Chapéu de couro e gibão"
+  },
+  "cac": {
+    "ageMin": 30,
+    "ageMax": 55,
+    "heightMin": 1.65,
+    "heightMax": 1.85,
+    "hair": [
+      "short01",
+      "bald",
+      "medium01"
+    ],
+    "concept": "Barriga caricata e camisa de boteco"
+  },
+  "pav": {
+    "ageMin": 42,
+    "ageMax": 65,
+    "heightMin": 1.65,
+    "heightMax": 1.85,
+    "hair": [
+      "bald",
+      "short01",
+      "medium01"
+    ],
+    "concept": "Pochete, polo e sandálias"
+  },
+  "cal": {
+    "ageMin": 25,
+    "ageMax": 55,
+    "heightMin": 1.66,
+    "heightMax": 1.88,
+    "hair": [
+      "bald"
+    ],
+    "concept": "Cabeça raspada e brilho estilizado"
+  },
+  "enz": {
+    "ageMin": 18,
+    "ageMax": 24,
+    "heightMin": 1.65,
+    "heightMax": 1.83,
+    "hair": [
+      "short02",
+      "medium02"
+    ],
+    "concept": "Penteado moderno e acessórios digitais"
+  },
+  "aia": {
+    "ageMin": 25,
+    "ageMax": 30,
+    "heightMin": 1.8,
+    "heightMax": 1.8,
+    "hair": [
+      "bald"
+    ],
+    "concept": "Cabeça robótica e placas metálicas"
+  },
+  "veg": {
+    "ageMin": 22,
+    "ageMax": 45,
+    "heightMin": 1.66,
+    "heightMax": 1.88,
+    "hair": [
+      "long01",
+      "medium02",
+      "short01"
+    ],
+    "concept": "Estampa de folhas e acessórios vegetais"
+  },
+  "inf": {
+    "ageMin": 20,
+    "ageMax": 35,
+    "heightMin": 1.67,
+    "heightMax": 1.89,
+    "hair": [
+      "medium02",
+      "short02",
+      "long01"
+    ],
+    "concept": "Penteados variados e acessórios de gravação"
+  },
+  "con": {
+    "ageMin": 20,
+    "ageMax": 43,
+    "heightMin": 1.66,
+    "heightMax": 1.86,
+    "hair": [
+      "short01",
+      "medium01",
+      "short02"
+    ],
+    "concept": "Óculos e acessórios de estudo"
+  }
+}
