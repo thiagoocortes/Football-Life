@@ -45,7 +45,7 @@ def generate(out):
         profile="".join(f"<{k}>0.5</{k}>" for k in STATS)
         for i,t in enumerate(teams,1):
             slug=t["short"].lower(); prefix="images_teams/pelada/"+slug
-            cairosvg.svg2png(url=str(CAT/"logos"/(slug+".svg")),write_to=str(art/(slug+"_logo.png")),output_width=256,output_height=256)
+            cairosvg.svg2png(url=str(CAT/"logos"/(("concurseiros" if slug=="con" else slug)+".svg")),write_to=str(art/(slug+"_logo.png")),output_width=256,output_height=256)
             for j,(a,b) in enumerate(((t["primary"],t["secondary"]),("#F3F0E8",t["primary"])),1):
                 kit=ImageOps.colorize(ImageOps.grayscale(template),black=rgb(a),white=rgb(b)).convert("RGBA")
                 kit.putalpha(template.getchannel("A")); kit.save(art/(slug+f"_kit_{j:02}.png"))
